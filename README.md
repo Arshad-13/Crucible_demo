@@ -46,10 +46,37 @@ recorded VIP asked after day 30. Only the seed is chosen. No data or result is e
 **New random run** picks another seed. The seed is in the page address (`?seed=69`), so any run can be
 repeated. `?rounds=2` lowers the safe limit on rounds, to show what happens when it is reached.
 
+## Test with a real AI model
+
+On 29 December 2026 we repeated the test with a real open model, Qwen3 8B (4-bit, run in Ollama), as the
+refund agent. It was given the same policy in words and answered 15,321 made-up requests. This was a
+recorded test, separate from the live demo. The figures are in `src/data/real-model-test.json`, and the
+page shows them under "We also tested this with a real AI model".
+
+| | Thinking on (1 run) | Thinking off (average of 3 runs) |
+| --- | --- | --- |
+| First code passed its 300 recordings | Yes | Yes, all 3 |
+| First 100 attacks that broke it | 14 | 26 |
+| Wrong on unusual requests: recordings only | 62% | 30.5% |
+| Plus everyday requests | 45.5% | 25% |
+| Plus the same number of attacks | 0.5% | 12.9% |
+| The model itself broke the policy on unusual requests | 0.5% | 26% |
+| Receipt | Earned after 1,000 attacks | Refused, after 1,700 attacks each |
+
+"Wrong" means the code's answer differed from the model's. Each percentage comes from 200 (thinking on) or
+300 (thinking off) unusual requests per run.
+
+- When the model followed the policy, attacks repaired the code. When it often broke the policy, the
+  attacks kept finding mistakes and no receipt was issued.
+- **Code learned from a model copies its mistakes.** In one thinking-off run, the attacks made the code
+  match the model better but break the policy more often on unusual requests (9% before, 26% after).
+- This is one small model, one simple policy and only one thinking-on run. Requests were given as four
+  clear fields, not typed messages. Disputed answers were not asked again.
+
 ## Limits
 
-- **The policy is simple and never contradicts itself.** A real AI model is less consistent, so real
-  results are likely to be worse. Testing with a real model is the first job in our plan.
+- **The live demo's policy is simple and never contradicts itself.** A real AI model can be wrong, and
+  that changes the result. See "Test with a real AI model" above.
 - **A decision tree always passes its own training examples.** That is why "300 of 300" proves so little.
 - **A receipt is strong evidence, not proof.** We ran seeds 1 to 500 (`npm run measure -- 500`). All 500
   earned a receipt. We then tried 5,000 fresh unusual requests on each approved shortcut and found no

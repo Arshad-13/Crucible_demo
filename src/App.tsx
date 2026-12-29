@@ -13,6 +13,7 @@ import {
 } from './sim/session.ts'
 import { AttackStep } from './ui/AttackStep.tsx'
 import { LearnStep } from './ui/LearnStep.tsx'
+import { RealModelTest } from './ui/RealModelTest.tsx'
 import { RepairStep } from './ui/RepairStep.tsx'
 import { TryStep } from './ui/TryStep.tsx'
 
@@ -178,8 +179,10 @@ export function App() {
             will differ.
           </p>
           <p>
-            Everything is worked out in your browser. No real AI model is called and nothing you type is sent anywhere.
+            Everything above is worked out in your browser. No real AI model is called and nothing you type is sent
+            anywhere.
           </p>
+          <RealModelTest />
         </div>
       </footer>
     </>

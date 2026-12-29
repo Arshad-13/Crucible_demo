@@ -92,6 +92,13 @@ button, input { font: inherit; color: inherit; }
 .counter dt { color: var(--muted); }
 .counter dd { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 main { padding-block: 1.25rem 2.5rem; }
+.real-test { margin-top: 0.75rem; color: var(--ink); }
+.real-test summary { padding-block: 0.6rem; color: var(--blue); font-weight: 700; cursor: pointer; }
+.real-test p { max-width: 75ch; }
+.real-table { overflow-x: auto; margin-block: 0.75rem; border: 1px solid var(--line); background: #fff; }
+.real-table th, .real-table td { padding: 0.5rem clamp(0.4rem, 1.5vw, 0.75rem); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.real-table tbody th { font-weight: 400; }
+.real-table tbody td { font-weight: 700; }
 .foot { padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
 
 /* Panels and lists */
